@@ -1,0 +1,409 @@
+/* RESET BÁSICO */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   FONDO TEMÁTICO SOLAR (CELESTE, AMARILLO Y BLANCO)
+   ========================================= */
+body::before {
+    content: "";
+    position: fixed;
+    top: -45vmax;
+    right: -45vmax;
+    width: 110vmax;
+    height: 110vmax;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 223, 50, 0.14) 0deg 10deg,
+        rgba(255, 255, 255, 0.0) 10deg 20deg
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: sunRaysSpin 70s linear infinite;
+}
+
+.top-header,
+.main-container {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes sunRaysSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   ENCABEZADO SUPERIOR (60% / 40% SIMÉTRICO)
+   ========================================= */
+.top-header {
+    display: flex;
+    width: 100%;
+    height: 260px; /* Aumentado ligeramente para lucir mejor la imagen y el título */
+    box-shadow: 0 4px 15px rgba(30, 144, 255, 0.25);
+    border-bottom: 4px solid #ffd700; /* Detalle amarillo solar */
+}
+
+.header-title {
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(135deg, #0077e6 0%, #1e90ff 65%, #38a3ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.header-title h1 {
+    color: #ffffff;
+    /* Tamaño fluido y mucho más grande para llenar mejor el espacio */
+    font-size: clamp(3.2rem, 6.5vw, 5.8rem);
+    text-transform: lowercase;
+    letter-spacing: 4px;
+    font-weight: 800;
+    text-shadow: 3px 4px 0px rgba(0, 82, 163, 0.4);
+    animation: solarFloat 4s ease-in-out infinite;
+}
+
+.header-image {
+    width: 40%;
+    height: 100%;
+    /* Mismo color celeste del cielo de la ilustración por si sobra un mínimo borde */
+    background-color: #1f9bff; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.header-image img {
+    width: 100%;
+    height: 100%;
+    /* Muestra la imagen al 100% sin recortar el sol ni las nubes de arriba */
+    object-fit: contain; 
+    object-position: center;
+    display: block;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL Y MÁRGENES
+   ========================================= */
+.main-container {
+    width: 92%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20vh;
+    margin-bottom: 20vh;
+}
+
+/* =========================================
+   GRILLA ADAPTABLE DE LOS 35 CUADROS
+   ========================================= */
+.inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.input-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid #cce3f7;
+    border-top: 3px solid #1e90ff;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 3px 8px rgba(30, 144, 255, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+}
+
+.input-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(30, 144, 255, 0.16);
+    border-top-color: #ffd700; /* Destello amarillo al pasar el mouse */
+}
+
+.input-card label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    margin-bottom: 8px;
+}
+
+.input-card input[type="text"],
+.input-card select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #333;
+    background-color: #f8fbff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-card input[type="text"]:focus,
+.input-card select:focus {
+    border-color: #1e90ff;
+    box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.15);
+    background-color: #ffffff;
+}
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #1e90ff;
+    cursor: pointer;
+}
+
+.checkbox-wrapper span {
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+/* =========================================
+   BOTÓN CALCULAR (MÁS GRANDE Y ANIMADO)
+   ========================================= */
+.button-container {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+#btn-calcular {
+    background: linear-gradient(135deg, #1e90ff 0%, #0073e6 100%);
+    color: #ffffff;
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+    padding: 20px 75px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(30, 144, 255, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+#btn-calcular:hover {
+    transform: translateY(-4px) scale(1.03);
+    background: linear-gradient(135deg, #2898ff 0%, #0080ff 100%);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.45), 0 6px 15px rgba(30, 144, 255, 0.4);
+}
+
+#btn-calcular:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* =========================================
+   ANIMACIONES KEYFRAMES
+   ========================================= */
+@keyframes solarFloat {
+    0%, 100% {
+        transform: translateY(0px);
+        text-shadow: 3px 4px 0px rgba(0, 82, 163, 0.4);
+    }
+    50% {
+        transform: translateY(-5px);
+        text-shadow: 3px 8px 12px rgba(255, 215, 0, 0.45);
+    }
+}
+
+/* =========================================
+   ADAPTACIÓN A TABLETS Y CELULARES
+   ========================================= */
+@media (max-width: 768px) {
+    .top-header {
+        height: 170px;
+    }
+
+    .header-title h1 {
+        font-size: clamp(2.4rem, 6vw, 3.5rem);
+        letter-spacing: 2px;
+    }
+
+    .main-container {
+        margin-top: 12vh;
+        margin-bottom: 12vh;
+    }
+
+    #btn-calcular {
+        padding: 18px 60px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-header {
+        height: 125px;
+    }
+
+    .header-title h1 {
+        font-size: 1.9rem;
+        letter-spacing: 1px;
+    }
+
+    .inputs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #btn-calcular {
+        width: 100%;
+        padding: 18px 20px;
+        font-size: 1.2rem;
+    }
+}
+
+/* =========================================
+   VISTA 2: PANTALLA DE RESULTADOS
+   ========================================= */
+#results-view {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Contenedor superior para los 2 o 3 gráficos futuros */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.chart-placeholder {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 2px dashed #1e90ff;
+    border-radius: 12px;
+    min-height: 240px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #1e3a5f;
+    box-shadow: 0 4px 12px rgba(30, 144, 255, 0.08);
+}
+
+.chart-placeholder h3 {
+    margin-bottom: 8px;
+    color: #0073e6;
+}
+
+.chart-placeholder p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* Contenedor central de resultados */
+.results-data-container {
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid #cce3f7;
+    border-top: 4px solid #ffd700;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(30, 144, 255, 0.12);
+}
+
+.results-data-container h2 {
+    text-align: center;
+    color: #1e3a5f;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.result-card {
+    background-color: #f4faff;
+    border: 1px solid #d4eeff;
+    border-left: 4px solid #1e90ff;
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.result-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.result-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0073e6;
+}
+
+/* Botones inferiores de la vista de resultados */
+.results-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    border-radius: 10px;
+    padding: 16px 36px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Botón derecho: Modificar datos */
+.btn-primary {
+    background: linear-gradient(135deg, #1e90ff 0%, #0073e6 100%);
+    color: #ffffff;
+    border: 2px solid #ffd700;
+    box-shadow: 0 4px 14px rgba(30, 144, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4), 0 4px 12px rgba(30, 144, 255, 0.35);
+}
+
+/* Botón izquierdo: Calcular de cero */
+.btn-secondary {
+    background-color: #ffffff;
+    color: #1e3a5f;
+    border: 2px solid #94a3b8;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    border-color: #1e90ff;
+    color: #0073e6;
+    box-shadow: 0 6px 15px rgba(30, 144, 255, 0.15);
+}
